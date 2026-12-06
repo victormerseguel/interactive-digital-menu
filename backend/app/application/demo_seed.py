@@ -108,7 +108,7 @@ DEMO = RestaurantSpec(
             slides=(
                 _photo(
                     "bowl-acai.jpg",
-                    "Ilustração de uma tigela branca com açaí, rodelas de banana, morangos e granola.",
+                    "Açaí com granola numa cuia, com colher de madeira; morangos e banana ao redor.",
                 ),
                 INFO,
             ),
@@ -122,7 +122,8 @@ DEMO = RestaurantSpec(
             price=Decimal("6.90"),
             slides=(
                 _photo(
-                    "tapioca.jpg", "Ilustração de uma tapioca dobrada com recheio de queijo sobre um prato."
+                    "tapioca.jpg",
+                    "Tapioca dobrada e tostada sobre um prato branco, apoiado num sousplat de palha.",
                 ),
                 SlideSpec(ContentType.TEXT, caption="Feita na hora, na chapa."),
                 INFO,
@@ -139,14 +140,14 @@ DEMO = RestaurantSpec(
             slides=(
                 _photo(
                     "hamburguer.jpg",
-                    "Ilustração de um hambúrguer com pão de gergelim, alface, queijo cheddar e carne.",
+                    "Hambúrguer com pão brioche, carne, queijo, alface e picles sobre uma tábua de madeira.",
                 ),
                 SlideSpec(
                     ContentType.VIDEO,
                     media="hamburguer-preparo.mp4",
                     poster="hamburguer-preparo-capa.jpg",
-                    alt_text="Animação ilustrativa de um hambúrguer com vapor subindo, sem áudio.",
-                    caption="Preparo na chapa (vídeo ilustrativo).",
+                    alt_text="Aproximação lenta sobre a foto do hambúrguer na tábua de madeira, sem áudio.",
+                    caption="Vídeo ilustrativo.",
                 ),
                 INFO,
             ),
@@ -159,7 +160,10 @@ DEMO = RestaurantSpec(
             allergens="leite e ovos",
             price=Decimal("3.50"),
             slides=(
-                _photo("pao-de-queijo.jpg", "Ilustração de cinco pães de queijo sobre uma tábua de madeira."),
+                _photo(
+                    "pao-de-queijo.jpg",
+                    "Pães de queijo numa cesta de metal e sobre uma tábua, ao lado de polvilho.",
+                ),
                 INFO,
             ),
         ),
@@ -172,7 +176,8 @@ DEMO = RestaurantSpec(
             price=Decimal("4.50"),
             slides=(
                 _photo(
-                    "suco-mangaba.jpg", "Ilustração de um copo de suco amarelo com canudo e duas mangabas."
+                    "suco-mangaba.jpg",
+                    "Copos de suco claro com canudo, ao lado de frutas inteiras e cortadas em cubos.",
                 ),
                 INFO,
             ),
