@@ -16,7 +16,7 @@ dependencies = [
   "pwdlib[argon2]>=0.2,<1",
   "boto3>=1.35,<2",
   "python-multipart>=0.0.18",
-  "pillow>=11,<13",
+  "pillow>=13,<14",
 ]
 
 [project.optional-dependencies]
@@ -50,6 +50,7 @@ ignore = ["B008", "RUF001", "RUF002", "RUF003"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-ra --strict-markers"
 markers = [
   "integration: requires PostgreSQL (and object storage for media tests)",
