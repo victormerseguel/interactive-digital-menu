@@ -21,7 +21,13 @@
   --color-success-soft: #ecfdf3;
   --color-warning: #8a4b00;
   --color-warning-soft: #fffaeb;
+}
 
+/*
+ * Brand tokens are inlined so utilities read --brand-* where they are used: the values are
+ * set on a wrapper element (brandThemeStyle), not on :root.
+ */
+@theme inline {
   --color-brand: var(--brand-primary, #1f2937);
   --color-on-brand: var(--brand-on-primary, #ffffff);
   --color-brand-accent: var(--brand-accent, #d97706);

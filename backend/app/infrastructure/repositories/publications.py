@@ -5,8 +5,10 @@ from uuid import UUID
 
 from sqlalchemy import func, select
 
+from app.domain.categories import Category
+from app.domain.products import Product
 from app.domain.publications import Publication, Slide
-from app.infrastructure.orm import PublicationModel, PublicationSlideModel
+from app.infrastructure.orm import CategoryModel, ProductModel, PublicationModel, PublicationSlideModel
 
 from .base import SqlRepository, copy_to_model, to_entity, to_model
 
@@ -72,6 +74,63 @@ class SqlPublicationRepository(SqlRepository):
         if model is not None:
             self.session.delete(model)
             self.session.flush()
+
+    # Public menu ------------------------------------------------------------
+
+    def _visible(self, restaurant_id: UUID):
+        """Publications visible to consumers: publication, product and category active.
+
+        The restaurant status is checked by the caller (an inactive restaurant has no public menu).
+        """
+        return (
+            select(PublicationModel, ProductModel, CategoryModel)
+            .join(
+                ProductModel,
+                (ProductModel.restaurant_id == PublicationModel.restaurant_id)
+                & (ProductModel.id == PublicationModel.product_id),
+            )
+            .join(
+                CategoryModel,
+                (CategoryModel.restaurant_id == ProductModel.restaurant_id)
+                & (CategoryModel.id == ProductModel.category_id),
+            )
+            .where(
+                PublicationModel.restaurant_id == restaurant_id,
+                PublicationModel.is_active.is_(True),
+                ProductModel.is_active.is_(True),
+                CategoryModel.is_active.is_(True),
+            )
+        )
+
+    def list_visible(
+        self, restaurant_id: UUID, *, category_id: UUID | None, offset: int, limit: int
+    ) -> tuple[list[tuple[Publication, Product, Category]], int]:
+        stmt = self._visible(restaurant_id)
+        if category_id is not None:
+            stmt = stmt.where(CategoryModel.id == category_id)
+        total = self.session.scalar(select(func.count()).select_from(stmt.subquery())) or 0
+        rows = self.session.execute(
+            stmt.order_by(PublicationModel.display_order, PublicationModel.created_at, PublicationModel.id)
+            .offset(offset)
+            .limit(limit)
+        )
+        items = [
+            (to_entity(pub, Publication), to_entity(product, Product), to_entity(category, Category))
+            for pub, product, category in rows
+        ]
+        return items, int(total)
+
+    def visible_categories(self, restaurant_id: UUID) -> list[Category]:
+        """Active categories that have at least one visible publication, in menu order."""
+        visible_ids = self._visible(restaurant_id).with_only_columns(CategoryModel.id).distinct().subquery()
+        rows = self.session.scalars(
+            select(CategoryModel)
+            .where(
+                CategoryModel.restaurant_id == restaurant_id, CategoryModel.id.in_(select(visible_ids.c.id))
+            )
+            .order_by(CategoryModel.display_order, CategoryModel.name)
+        )
+        return [to_entity(m, Category) for m in rows]
 
     # Slides -----------------------------------------------------------------
 
