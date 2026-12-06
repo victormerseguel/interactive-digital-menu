@@ -16,7 +16,7 @@ from app.domain.restaurants import (
 
 from .common import UNSET, Maybe, is_set
 from .context import AuthContext
-from .ports import UnitOfWork
+from .ports import DashboardStats, UnitOfWork
 
 
 def get_restaurant(uow: UnitOfWork, ctx: AuthContext) -> Restaurant:
@@ -71,3 +71,9 @@ def update_restaurant(uow: UnitOfWork, ctx: AuthContext, changes: RestaurantChan
         uow.restaurants.update(restaurant)
         uow.commit()
         return restaurant
+
+
+def get_stats(uow: UnitOfWork, ctx: AuthContext) -> DashboardStats:
+    ctx.require(Permission.VIEW_DASHBOARD)
+    with uow:
+        return uow.restaurants.stats(ctx.restaurant_id)

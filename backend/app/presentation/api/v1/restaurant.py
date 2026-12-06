@@ -5,7 +5,11 @@ from app.application.common import UNSET
 from app.presentation.dependencies import AuthDep, SettingsDep, UowDep
 from app.presentation.mappers import restaurant_response
 from app.presentation.schemas.common import ERROR_RESPONSES
-from app.presentation.schemas.restaurants import RestaurantResponse, RestaurantUpdateRequest
+from app.presentation.schemas.restaurants import (
+    DashboardStatsResponse,
+    RestaurantResponse,
+    RestaurantUpdateRequest,
+)
 
 router = APIRouter(prefix="/restaurant", tags=["Estabelecimento"], responses=ERROR_RESPONSES)
 
@@ -24,3 +28,9 @@ def update_restaurant(
     provided = payload.model_dump(exclude_unset=True)
     changes = use_cases.RestaurantChanges(**{k: provided.get(k, UNSET) for k in provided})
     return restaurant_response(use_cases.update_restaurant(uow, context, changes), settings)
+
+
+@router.get("/stats", response_model=DashboardStatsResponse)
+def get_stats(context: AuthDep, uow: UowDep) -> DashboardStatsResponse:
+    """Contagens simples para o painel (sem analytics)."""
+    return DashboardStatsResponse.model_validate(use_cases.get_stats(uow, context))

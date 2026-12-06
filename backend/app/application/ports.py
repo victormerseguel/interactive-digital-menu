@@ -16,12 +16,24 @@ from app.domain.publications import Publication, Slide
 from app.domain.restaurants import Restaurant
 
 
+@dataclass(frozen=True, slots=True)
+class DashboardStats:
+    categories: int
+    active_categories: int
+    products: int
+    active_products: int
+    unavailable_products: int
+    publications: int
+    active_publications: int
+
+
 class RestaurantRepository(Protocol):
     def add(self, restaurant: Restaurant) -> None: ...
     def get(self, restaurant_id: UUID) -> Restaurant | None: ...
     def get_by_slug(self, slug: str) -> Restaurant | None: ...
     def slug_exists(self, slug: str) -> bool: ...
     def update(self, restaurant: Restaurant) -> None: ...
+    def stats(self, restaurant_id: UUID) -> DashboardStats: ...
 
 
 class UserRepository(Protocol):

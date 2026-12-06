@@ -1,6 +1,6 @@
 # Histórico de commits
 
-Extraído do histórico real do Git (`git log`), sem edição das mensagens ou datas. Atualizado ao final de cada incremento. Commits de atualização deste próprio arquivo aparecem na atualização seguinte.
+Extraído do histórico real do Git (`git log` da branch atual), sem edição das mensagens ou datas. Atualizado ao final de cada incremento. Commits que atualizam este próprio arquivo aparecem na atualização seguinte.
 
 Comando de extração:
 
@@ -23,6 +23,11 @@ git log --reverse --date=format:%d/%m/%Y --pretty=format:'%h|%s|%ad'
 | `d2c6486` | feat: add administrative login, registration and session shell | 06/12/2026 | RF01, RF02, RNF04 | Telas de login e cadastro com validação e mensagens acessíveis, layout administrativo com verificação de sessão no servidor e logout. |
 | `3b13414` | build: upgrade Pillow to 13 to fix reported vulnerabilities | 06/12/2026 | RNF02 | Atualização do Pillow para 13.0.0 por vulnerabilidades reportadas pelo pip-audit. |
 | `e02f403` | ci: configure lint, test, build, migration and dependency audit workflow | 06/12/2026 | — | Pipeline de CI: frontend, backend (PostgreSQL 17, migrations, cobertura ≥ 80%) e auditoria de dependências. |
+| `5523df2` | docs: record increment 1 status, testing strategy and evidence | 06/12/2026 | — | README completo, estratégia de testes, matriz de rastreabilidade, execuções de testes, histórico de commits e registro de problemas do incremento 1. |
+| `308ef8f` | docs: add increment 1 pull request description | 06/12/2026 | — | Descrição do Pull Request do incremento 1 (contexto, testes, checklists, autorrevisão). |
+| `0b845e8` | feat: implement category and product management API | 06/12/2026 | RF03, RF04, RF05, RF06 | API de categorias (CRUD, ordenação, exclusão protegida) e produtos (CRUD, filtros, paginação, disponibilidade), contagens do painel e testes de papéis e isolamento. |
+| `676e9aa` | feat: add admin dashboard, category, product and settings pages | 06/12/2026 | RF03–RF06, RNF04 | Páginas administrativas: painel com indicadores, categorias com reordenação acessível, produtos com formulário validado e switch de disponibilidade, configurações com pré-visualização da identidade. |
+| `b1ec73b` | test: cover product form submission and API error mapping | 06/12/2026 | RF04, RNF04 | Testes do formulário de produto: preço decimal normalizado, foco no primeiro erro e mapeamento de erros da API. |
 
 ## Mensagens completas
 
@@ -158,4 +163,59 @@ permissions. The backend job uses a PostgreSQL 17 service, checks
 migrations (upgrade, downgrade, drift), runs unit and integration tests
 with an 80% coverage gate and uploads JUnit and coverage reports.
 The security job runs pnpm audit and pip-audit.
+```
+
+### `5523df2` — 06/12/2026
+
+```text
+docs: record increment 1 status, testing strategy and evidence
+
+Expand the README with setup, environment, migration, test, CI and
+security instructions. Add the testing strategy, the traceability
+matrix, real test run results, the commit history extracted from git
+and the issues found during the increment.
+```
+
+### `308ef8f` — 06/12/2026
+
+```text
+docs: add increment 1 pull request description
+```
+
+### `0b845e8` — 06/12/2026
+
+```text
+feat: implement category and product management API
+
+RF03: create, list, edit, activate/deactivate, reorder (full list) and
+delete categories with case-insensitive unique names per restaurant;
+deletion is blocked while products exist.
+RF04/RF05: create and partially update products with decimal prices
+serialized as strings, manager-declared allergens and categories
+checked against the session restaurant.
+RF06: dedicated availability endpoint allowed for editors.
+
+Adds paginated product listing with escaped search, dashboard counts
+and integration tests for roles and cross-tenant access.
+```
+
+### `676e9aa` — 06/12/2026
+
+```text
+feat: add admin dashboard, category, product and settings pages
+
+RF03: category management with inline editing, activation, deletion
+confirmation and accessible up/down reordering announced to screen
+readers. RF04/RF05: product list with search, category filter and
+pagination plus a validated product form (decimal price input,
+mandatory manager-declared allergens). RF06: availability switch with
+textual state. Restaurant settings with brand color preview and
+contrast feedback, owner-only slug and status options, and dashboard
+counts. Controls follow the session permissions.
+```
+
+### `b1ec73b` — 06/12/2026
+
+```text
+test: cover product form submission and API error mapping
 ```

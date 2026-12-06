@@ -8,6 +8,8 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.domain.exceptions import ConflictError
 
+from .repositories.categories import SqlCategoryRepository
+from .repositories.products import SqlProductRepository
 from .repositories.restaurants import SqlRestaurantRepository
 from .repositories.security import SqlLoginAttemptRepository, SqlRevokedTokenRepository
 from .repositories.users import SqlUserRepository
@@ -26,6 +28,8 @@ class SqlAlchemyUnitOfWork:
             self.users = SqlUserRepository(self._session)
             self.login_attempts = SqlLoginAttemptRepository(self._session)
             self.revoked_tokens = SqlRevokedTokenRepository(self._session)
+            self.categories = SqlCategoryRepository(self._session)
+            self.products = SqlProductRepository(self._session)
         self._depth += 1
         return self
 

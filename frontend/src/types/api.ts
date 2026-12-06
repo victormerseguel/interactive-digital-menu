@@ -54,3 +54,46 @@ export interface ApiErrorDetail {
 export interface ApiErrorBody {
   error: { code: string; message: string; details: ApiErrorDetail[] };
 }
+
+export interface Category {
+  id: string;
+  name: string;
+  description: string | null;
+  display_order: number;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Product {
+  id: string;
+  category_id: string;
+  category: { id: string; name: string; is_active: boolean } | null;
+  name: string;
+  description: string;
+  ingredients: string;
+  allergens: string;
+  additional_info: string | null;
+  price: string;
+  is_available: boolean;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Page<T> {
+  items: T[];
+  total: number;
+  offset: number;
+  limit: number;
+}
+
+export interface DashboardStats {
+  categories: number;
+  active_categories: number;
+  products: number;
+  active_products: number;
+  unavailable_products: number;
+  publications: number;
+  active_publications: number;
+}

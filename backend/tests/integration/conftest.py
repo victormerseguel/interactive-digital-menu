@@ -160,3 +160,24 @@ def member_factory(client: TestClient):
         return AdminClient(client, response.json())
 
     return factory
+
+
+def create_category(admin: AdminClient, name: str = "Burgers", **extra) -> dict:
+    response = admin.post("/api/v1/categories", json={"name": name, **extra})
+    assert response.status_code == 201, response.text
+    return response.json()
+
+
+BURGER = {
+    "name": "Hambúrguer Artesanal",
+    "description": "Brioche, carne e cheddar.",
+    "ingredients": "brioche, carne, cheddar, alface e molho da casa",
+    "allergens": "trigo, leite e ovos",
+    "price": "12.90",
+}
+
+
+def create_product(admin: AdminClient, category_id: str, **overrides) -> dict:
+    response = admin.post("/api/v1/products", json={**BURGER, "category_id": category_id, **overrides})
+    assert response.status_code == 201, response.text
+    return response.json()
