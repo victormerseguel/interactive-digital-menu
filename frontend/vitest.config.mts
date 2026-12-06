@@ -19,7 +19,7 @@ export default defineConfig({
       provider: "v8",
       reporter: ["text", "html", "lcov", "json-summary"],
       include: ["src/**/*.{ts,tsx}"],
-      exclude: ["src/app/**/layout.tsx", "src/types/**", "**/*.d.ts"],
+      exclude: ["**/*.d.ts"],
     },
   },
 });

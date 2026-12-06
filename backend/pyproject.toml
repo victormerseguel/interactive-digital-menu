@@ -60,9 +60,10 @@ filterwarnings = ["error::DeprecationWarning:app.*"]
 [tool.coverage.run]
 source = ["app"]
 branch = true
-omit = ["app/cli/*"]
 
 [tool.coverage.report]
 show_missing = true
 skip_covered = false
-exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "\\.\\.\\."]
+# Only stub bodies ("...", e.g. Protocol methods) are excluded; "..." inside
+# type annotations such as tuple[str, ...] must not exclude real code.
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "^\\s*\\.\\.\\.\\s*$", ":\\s*\\.\\.\\.\\s*$"]

@@ -13,7 +13,7 @@ _CENT = Decimal("0.01")
 
 
 def validate_price(price: Decimal | str | int) -> Decimal:
-    if isinstance(price, float):  # pragma: no cover - guarded by type hints, kept as a safety net
+    if isinstance(price, float):  # binary floating point is never accepted for money
         raise DomainValidationError("Preço deve ser decimal, não ponto flutuante.", field="price")
     try:
         value = Decimal(str(price))
