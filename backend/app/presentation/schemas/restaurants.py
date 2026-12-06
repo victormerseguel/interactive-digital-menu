@@ -45,3 +45,13 @@ class RestaurantUpdateRequest(RequestModel):
     @classmethod
     def _currency(cls, value: str | None) -> str | None:
         return None if value is None else domain_check(validate_currency, value)
+
+
+class DashboardStatsResponse(ResponseModel):
+    categories: int
+    active_categories: int
+    products: int
+    active_products: int
+    unavailable_products: int
+    publications: int
+    active_publications: int

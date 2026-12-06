@@ -1,9 +1,10 @@
 from uuid import UUID
 
-from sqlalchemy import exists, select
+from sqlalchemy import exists, func, select
 
+from app.application.ports import DashboardStats
 from app.domain.restaurants import Restaurant
-from app.infrastructure.orm import RestaurantModel
+from app.infrastructure.orm import CategoryModel, ProductModel, PublicationModel, RestaurantModel
 
 from .base import SqlRepository, copy_to_model, to_entity, to_model
 
@@ -30,3 +31,22 @@ class SqlRestaurantRepository(SqlRepository):
             raise LookupError("restaurant not found")
         copy_to_model(restaurant, model)
         self.session.flush()
+
+    def stats(self, restaurant_id: UUID) -> DashboardStats:
+        def count(model, *conditions) -> int:
+            stmt = (
+                select(func.count())
+                .select_from(model)
+                .where(model.restaurant_id == restaurant_id, *conditions)
+            )
+            return int(self.session.scalar(stmt) or 0)
+
+        return DashboardStats(
+            categories=count(CategoryModel),
+            active_categories=count(CategoryModel, CategoryModel.is_active.is_(True)),
+            products=count(ProductModel),
+            active_products=count(ProductModel, ProductModel.is_active.is_(True)),
+            unavailable_products=count(ProductModel, ProductModel.is_available.is_(False)),
+            publications=count(PublicationModel),
+            active_publications=count(PublicationModel, PublicationModel.is_active.is_(True)),
+        )
