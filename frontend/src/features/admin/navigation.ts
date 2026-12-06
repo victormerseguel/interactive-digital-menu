@@ -9,6 +9,9 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { href: "/admin", label: "Painel", permission: "view_dashboard", exact: true },
+  { href: "/admin/categories", label: "Categorias", permission: "view_dashboard" },
+  { href: "/admin/products", label: "Produtos", permission: "view_dashboard" },
+  { href: "/admin/settings", label: "Configurações", permission: "edit_restaurant" },
 ];
 
 export function isActive(pathname: string, item: NavItem): boolean {
