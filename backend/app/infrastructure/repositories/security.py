@@ -37,6 +37,20 @@ class SqlLoginAttemptRepository(SqlRepository):
         )
         return list(self.session.scalars(stmt))
 
+    def account_wide_failures(self, *, email: str, since: datetime) -> list[datetime]:
+        last_success = (
+            select(func.max(LoginAttemptModel.attempted_at))
+            .where(LoginAttemptModel.email == email, LoginAttemptModel.succeeded.is_(True))
+            .scalar_subquery()
+        )
+        stmt = select(LoginAttemptModel.attempted_at).where(
+            LoginAttemptModel.email == email,
+            LoginAttemptModel.succeeded.is_(False),
+            LoginAttemptModel.attempted_at > since,
+            LoginAttemptModel.attempted_at > func.coalesce(last_success, since),
+        )
+        return list(self.session.scalars(stmt))
+
     def ip_failures(self, *, ip_address: str, since: datetime) -> list[datetime]:
         stmt = select(LoginAttemptModel.attempted_at).where(
             LoginAttemptModel.ip_address == ip_address,

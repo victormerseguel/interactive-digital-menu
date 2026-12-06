@@ -8,7 +8,12 @@ from .conftest import DEFAULT_PASSWORD
 def test_owner_updates_identity(owner):
     response = owner.patch(
         "/api/v1/restaurant",
-        json={"name": "Mangaba", "description": "Brunch", "primary_color": "#1F4D3A", "accent_color": "#d4a017"},
+        json={
+            "name": "Mangaba",
+            "description": "Brunch",
+            "primary_color": "#1F4D3A",
+            "accent_color": "#d4a017",
+        },
     )
     assert response.status_code == 200, response.text
     body = response.json()
@@ -72,7 +77,12 @@ class TestUserManagement:
     def test_cannot_create_second_owner(self, owner):
         response = owner.post(
             "/api/v1/users",
-            json={"name": "X", "email": "second-owner@example.com", "password": DEFAULT_PASSWORD, "role": "owner"},
+            json={
+                "name": "X",
+                "email": "second-owner@example.com",
+                "password": DEFAULT_PASSWORD,
+                "role": "owner",
+            },
         )
         assert response.status_code == 422
 

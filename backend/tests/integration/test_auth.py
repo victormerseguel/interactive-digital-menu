@@ -30,7 +30,9 @@ class TestRegistration:
         assert client.cookies.get(settings.csrf_cookie_name)
 
         with db_engine.connect() as conn:
-            stored = conn.execute(text("SELECT password_hash FROM users WHERE email = 'dona@example.com'")).scalar_one()
+            stored = conn.execute(
+                text("SELECT password_hash FROM users WHERE email = 'dona@example.com'")
+            ).scalar_one()
         assert stored.startswith("$argon2id$")
         assert DEFAULT_PASSWORD not in stored
 
@@ -58,7 +60,9 @@ class TestRegistration:
         register(client, email="taken@example.com")
         register(client, slug="never-created", email="taken@example.com")
         with db_engine.connect() as conn:
-            count = conn.execute(text("SELECT count(*) FROM restaurants WHERE slug = 'never-created'")).scalar_one()
+            count = conn.execute(
+                text("SELECT count(*) FROM restaurants WHERE slug = 'never-created'")
+            ).scalar_one()
         assert count == 0
 
     @pytest.mark.parametrize(
@@ -85,7 +89,12 @@ class TestRegistration:
     def test_client_cannot_choose_ids_or_roles(self, client):
         payload = {
             "restaurant": {"name": "X", "slug": "valid-slug", "id": "00000000-0000-0000-0000-000000000001"},
-            "owner": {"name": "Dona", "email": "v@example.com", "password": DEFAULT_PASSWORD, "role": "owner"},
+            "owner": {
+                "name": "Dona",
+                "email": "v@example.com",
+                "password": DEFAULT_PASSWORD,
+                "role": "owner",
+            },
         }
         assert client.post("/api/v1/auth/register", json=payload).status_code == 422
 
@@ -154,7 +163,9 @@ class TestLockout:
         for _ in range(5):
             login_as(client, email, "senha-errada-123456", ip="198.51.100.10")
         with db_engine.begin() as conn:
-            conn.execute(text("UPDATE login_attempts SET attempted_at = attempted_at - interval '16 minutes'"))
+            conn.execute(
+                text("UPDATE login_attempts SET attempted_at = attempted_at - interval '16 minutes'")
+            )
         assert login_as(client, email, ip="198.51.100.10").status_code == 200
 
     def test_successful_login_resets_counter(self, client):
@@ -166,6 +177,14 @@ class TestLockout:
         for _ in range(4):
             login_as(client, email, "senha-errada-123456", ip="198.51.100.11")
         assert login_as(client, email, ip="198.51.100.11").status_code == 200
+
+    def test_account_wide_limit_when_origin_rotates(self, client):
+        # Bounds guessing even if the client address can be spoofed (X-Forwarded-For).
+        email = f"{unique('rotate')}@example.com"
+        register(client, email=email)
+        for i in range(20):
+            login_as(client, email, "senha-errada-123456", ip=f"192.0.2.{i + 1}")
+        assert login_as(client, email, ip="192.0.2.200").status_code == 429
 
     def test_ip_wide_limit_against_password_spraying(self, client):
         for i in range(30):
@@ -194,16 +213,22 @@ class TestLogoutAndCsrf:
         assert response.json()["error"]["code"] == "csrf_failed"
 
     def test_csrf_token_from_another_session_is_rejected(self, owner, other_owner):
-        response = owner.patch("/api/v1/restaurant", json={"name": "Novo"}, headers={"X-CSRF-Token": other_owner.csrf})
+        response = owner.patch(
+            "/api/v1/restaurant", json={"name": "Novo"}, headers={"X-CSRF-Token": other_owner.csrf}
+        )
         assert response.status_code == 403
 
     def test_foreign_origin_is_rejected(self, owner):
-        response = owner.patch("/api/v1/restaurant", json={"name": "Novo"}, headers={"Origin": "https://evil.example"})
+        response = owner.patch(
+            "/api/v1/restaurant", json={"name": "Novo"}, headers={"Origin": "https://evil.example"}
+        )
         assert response.status_code == 403
         assert response.json()["error"]["code"] == "origin_not_allowed"
 
     def test_allowed_origin_passes(self, owner):
-        response = owner.patch("/api/v1/restaurant", json={"name": "Novo"}, headers={"Origin": "http://localhost:3000"})
+        response = owner.patch(
+            "/api/v1/restaurant", json={"name": "Novo"}, headers={"Origin": "http://localhost:3000"}
+        )
         assert response.status_code == 200
 
 

@@ -59,7 +59,7 @@ Critérios de aceitação:
 - Sessão segura por cookie HttpOnly contendo JWT assinado (RNF01).
 - Logout revoga a sessão no servidor.
 - Endpoint de sessão atual retorna usuário, papel e estabelecimento.
-- Usuário ou estabelecimento inativo não autentica.
+- Usuário inativo não autentica e sua sessão existente deixa de valer imediatamente. Estabelecimento inativo continua acessível na área administrativa (para ser reativado), mas não publica o cardápio.
 - Toda operação administrativa usa o estabelecimento do usuário autenticado.
 
 ### RF03 — Cadastro e gerenciamento de categorias (obrigatório)
@@ -144,7 +144,7 @@ Filtrar as publicações do cardápio público por categoria. Implementado após
 - Cookie `HttpOnly`, `SameSite=Lax`, `Secure` em produção; nenhum token em `localStorage`.
 - Proteção CSRF por token vinculado à sessão (claim no JWT + cabeçalho `X-CSRF-Token`) e verificação de `Origin`.
 - Logout grava o `jti` em lista de revogação.
-- Bloqueio de 15 minutos após 5 tentativas inválidas para o par conta + origem (IP).
+- Bloqueio de 15 minutos após 5 tentativas inválidas para o par conta + origem (IP); limites complementares de 20 falhas por conta (qualquer origem) e 30 falhas por origem.
 - Mensagens genéricas que não revelam a existência de contas no login.
 - HTTPS em produção (terminação TLS no proxy/plataforma de hospedagem).
 

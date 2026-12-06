@@ -15,6 +15,8 @@ SESSION_DURATION = timedelta(minutes=30)
 
 MAX_FAILED_ATTEMPTS = 5
 MAX_FAILED_ATTEMPTS_PER_IP = 30
+# Origin-independent cap: bounds password guessing even if the client address is spoofed.
+MAX_FAILED_ATTEMPTS_PER_ACCOUNT = 20
 LOCKOUT_DURATION = timedelta(minutes=15)
 
 

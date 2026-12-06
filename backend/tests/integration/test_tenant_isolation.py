@@ -37,7 +37,8 @@ def test_unknown_ids_return_404(owner):
     [
         # Product of restaurant B pointing at a category of restaurant A.
         """
-        INSERT INTO products (id, restaurant_id, category_id, name, description, ingredients, allergens, price)
+        INSERT INTO products
+            (id, restaurant_id, category_id, name, description, ingredients, allergens, price)
         VALUES (gen_random_uuid(), :b, :category_a, 'X', 'd', 'i', 'a', 1)
         """,
     ],
@@ -46,7 +47,8 @@ def test_database_rejects_cross_tenant_relationships(db_engine, owner, other_own
     with db_engine.begin() as conn:
         category_a = conn.execute(
             text(
-                "INSERT INTO categories (id, restaurant_id, name) VALUES (gen_random_uuid(), :a, 'Cat A') RETURNING id"
+                "INSERT INTO categories (id, restaurant_id, name) "
+                "VALUES (gen_random_uuid(), :a, 'Cat A') RETURNING id"
             ),
             {"a": owner.restaurant_id},
         ).scalar_one()

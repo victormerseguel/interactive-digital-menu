@@ -5,6 +5,7 @@ from datetime import datetime
 
 from app.domain.auth import (
     LOCKOUT_DURATION,
+    MAX_FAILED_ATTEMPTS_PER_ACCOUNT,
     MAX_FAILED_ATTEMPTS_PER_IP,
     Role,
     User,
@@ -84,7 +85,7 @@ def login(
     ip_address: str,
     now: datetime | None = None,
 ) -> SessionResult:
-    """RF02 / RNF01: verifies credentials with lockout per account + origin and per origin."""
+    """RF02 / RNF01: verifies credentials with lockouts per account + origin, per account and per origin."""
     now = now or utc_now()
     try:
         normalized = normalize_email(email)
@@ -100,6 +101,11 @@ def login(
                     email=normalized, ip_address=ip_address, since=window_start
                 ),
                 now,
+            ),
+            lockout_remaining(
+                uow.login_attempts.account_wide_failures(email=normalized, since=window_start),
+                now,
+                threshold=MAX_FAILED_ATTEMPTS_PER_ACCOUNT,
             ),
             lockout_remaining(
                 uow.login_attempts.ip_failures(ip_address=ip_address, since=window_start),

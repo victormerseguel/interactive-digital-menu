@@ -29,7 +29,7 @@ def database_url() -> str:
 
 
 @pytest.fixture(scope="session")
-def migrated_database(database_url: str) -> Iterator[str]:
+def migrated_database(database_url: str) -> str:
     engine = create_engine(database_url)
     with engine.begin() as conn:
         conn.execute(text("DROP SCHEMA IF EXISTS public CASCADE"))
@@ -38,7 +38,7 @@ def migrated_database(database_url: str) -> Iterator[str]:
     config = Config(str(BACKEND_DIR / "alembic.ini"))
     config.attributes["database_url"] = database_url
     command.upgrade(config, "head")
-    yield database_url
+    return database_url
 
 
 @pytest.fixture
@@ -102,7 +102,9 @@ class AdminClient:
         return self.request("DELETE", url, **kwargs)
 
 
-def register(client: TestClient, *, slug: str | None = None, email: str | None = None, name: str = "Restaurante"):
+def register(
+    client: TestClient, *, slug: str | None = None, email: str | None = None, name: str = "Restaurante"
+):
     slug = slug or unique("rest-")
     email = email or f"{unique('owner')}@example.com"
     client.cookies.clear()
@@ -149,7 +151,8 @@ def member_factory(client: TestClient):
     def factory(owner: AdminClient, role: str) -> AdminClient:
         email = f"{unique(role)}@example.com"
         created = owner.post(
-            "/api/v1/users", json={"name": role.title(), "email": email, "password": DEFAULT_PASSWORD, "role": role}
+            "/api/v1/users",
+            json={"name": role.title(), "email": email, "password": DEFAULT_PASSWORD, "role": role},
         )
         assert created.status_code == 201, created.text
         response = login_as(client, email)

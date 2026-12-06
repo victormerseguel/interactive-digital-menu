@@ -183,7 +183,7 @@ O isolamento é aplicado em três níveis ([ADR-0003](decisions/0003-multi-tenan
 
 ## Autenticação e sessão
 
-- Login com email e senha; verificação Argon2id; bloqueio após 5 falhas por conta + IP em 15 minutos.
+- Login com email e senha; verificação Argon2id; bloqueio de 15 minutos após 5 falhas por conta + IP (com limites complementares por conta e por IP).
 - Sessão: JWT HS256 (30 min) em cookie `HttpOnly`; o JWT carrega `sub`, `rid`, `jti` e `csrf`.
 - CSRF: cookie legível `csrf_token` + cabeçalho `X-CSRF-Token` comparado com a claim do JWT em métodos não seguros; verificação adicional de `Origin`.
 - Logout grava o `jti` em `revoked_tokens`. A cada requisição o usuário é recarregado do banco (papel e situação sempre atuais).
