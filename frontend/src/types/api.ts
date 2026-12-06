@@ -153,3 +153,48 @@ export interface Publication {
   created_at: string;
   updated_at: string;
 }
+
+/* Public menu (no session): only fields meant for visitors. */
+export interface PublicCategory {
+  id: string;
+  name: string;
+}
+
+export interface PublicRestaurant {
+  name: string;
+  slug: string;
+  description: string | null;
+  logo_url: string | null;
+  primary_color: string | null;
+  accent_color: string | null;
+  currency: string;
+  categories: PublicCategory[];
+}
+
+export interface PublicProduct {
+  id: string;
+  name: string;
+  description: string;
+  ingredients: string;
+  allergens: string;
+  additional_info: string | null;
+  price: string;
+  is_available: boolean;
+}
+
+export interface PublicSlide {
+  id: string;
+  content_type: ContentType;
+  media_url: string | null;
+  mime_type: string | null;
+  poster_url: string | null;
+  alt_text: string | null;
+  caption: string | null;
+}
+
+export interface PublicFeedItem {
+  id: string;
+  product: PublicProduct;
+  category: PublicCategory;
+  slides: PublicSlide[];
+}

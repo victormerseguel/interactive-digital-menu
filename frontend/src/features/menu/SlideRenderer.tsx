@@ -8,16 +8,35 @@ interface Props {
   slide: Pick<Slide, "content_type" | "media_url" | "mime_type" | "poster_url" | "alt_text" | "caption">;
   product: ProductInfo;
   currency: string;
+  /** Appearance of the product details slide. */
+  infoTone?: "light" | "dark";
+  infoClassName?: string;
   /** Eager loading for the first visible slide (LCP); lazy otherwise. */
   priority?: boolean;
   videoRef?: Ref<HTMLVideoElement>;
-  videoProps?: { autoPlay?: boolean; muted?: boolean; controls?: boolean; loop?: boolean };
+  videoProps?: {
+    autoPlay?: boolean;
+    muted?: boolean;
+    controls?: boolean;
+    loop?: boolean;
+    onPlay?: () => void;
+    onPause?: () => void;
+  };
 }
 
 /** Presentational rendering of one slide, shared by the admin preview and the public feed. */
-export function SlideRenderer({ slide, product, currency, priority = false, videoRef, videoProps }: Props) {
+export function SlideRenderer({
+  slide,
+  product,
+  currency,
+  priority = false,
+  videoRef,
+  videoProps,
+  infoTone,
+  infoClassName,
+}: Props) {
   if (slide.content_type === "product_info") {
-    return <ProductInfoCard product={product} currency={currency} />;
+    return <ProductInfoCard product={product} currency={currency} tone={infoTone} className={infoClassName} />;
   }
   if (slide.content_type === "text") {
     return (
@@ -60,6 +79,8 @@ export function SlideRenderer({ slide, product, currency, priority = false, vide
         autoPlay={videoProps?.autoPlay ?? false}
         controls={videoProps?.controls ?? true}
         loop={videoProps?.loop ?? false}
+        onPlay={videoProps?.onPlay}
+        onPause={videoProps?.onPause}
       >
         <source src={slide.media_url ?? ""} type={slide.mime_type ?? undefined} />
       </video>

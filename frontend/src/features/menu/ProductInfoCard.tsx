@@ -1,3 +1,4 @@
+import { cn } from "@/lib/cn";
 import { formatPrice, formatPriceForSpeech } from "@/lib/format";
 
 export interface ProductInfo {
@@ -11,10 +12,26 @@ export interface ProductInfo {
 }
 
 /** Product details slide. Always reads current product data (never a copy stored in the publication). */
-export function ProductInfoCard({ product, currency, headingLevel = 2 }: { product: ProductInfo; currency: string; headingLevel?: 2 | 3 }) {
+interface Props {
+  product: ProductInfo;
+  currency: string;
+  headingLevel?: 2 | 3;
+  /** "dark" is used in the full-screen public feed; "light" in the admin preview. */
+  tone?: "light" | "dark";
+  className?: string;
+}
+
+export function ProductInfoCard({ product, currency, headingLevel = 2, tone = "light", className }: Props) {
   const Heading = `h${headingLevel}` as const;
+  const muted = tone === "dark" ? "text-white/80" : "text-ink-muted";
   return (
-    <div className="flex h-full flex-col gap-4 overflow-y-auto bg-surface p-5 text-ink">
+    <div
+      className={cn(
+        "flex h-full flex-col gap-4 overflow-y-auto p-5",
+        tone === "dark" ? "bg-neutral-950 text-white" : "bg-surface text-ink",
+        className,
+      )}
+    >
       <div>
         <Heading className="text-2xl font-bold">{product.name}</Heading>
         <p className="mt-1 text-2xl font-bold tabular-nums">
@@ -32,16 +49,16 @@ export function ProductInfoCard({ product, currency, headingLevel = 2 }: { produ
       <dl className="space-y-3">
         <div>
           <dt className="font-semibold">Ingredientes</dt>
-          <dd className="text-ink-muted">{product.ingredients}</dd>
+          <dd className={muted}>{product.ingredients}</dd>
         </div>
         <div>
           <dt className="font-semibold">Alergênicos</dt>
-          <dd className="text-ink-muted">{product.allergens}</dd>
+          <dd className={muted}>{product.allergens}</dd>
         </div>
         {product.additional_info ? (
           <div>
             <dt className="font-semibold">Informações adicionais</dt>
-            <dd className="text-ink-muted">{product.additional_info}</dd>
+            <dd className={muted}>{product.additional_info}</dd>
           </div>
         ) : null}
       </dl>
