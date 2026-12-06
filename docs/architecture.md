@@ -205,7 +205,7 @@ Prefixo `/api/v1`; documentação OpenAPI em `/api/docs` (desabilitada em produ�
 | POST | `/auth/login` | Login (RF02) | público |
 | POST | `/auth/logout` | Logout com revogação | autenticado |
 | GET | `/auth/me` | Sessão atual | autenticado |
-| GET/PATCH | `/restaurant` | Estabelecimento autenticado | GET todos; PATCH owner/manager (slug e `is_active` só owner) |
+| GET/PATCH | `/restaurant` | Estabelecimento autenticado (inclui `logo_media_id`) | GET todos; PATCH owner/manager (slug e `is_active` só owner) |
 | GET | `/restaurant/stats` | Contagens do dashboard | todos |
 | GET/POST | `/categories` | Listar/criar | GET todos; POST owner/manager |
 | GET/PATCH/DELETE | `/categories/{id}` | Consultar/editar/excluir | owner/manager para escrita |
@@ -213,9 +213,9 @@ Prefixo `/api/v1`; documentação OpenAPI em `/api/docs` (desabilitada em produ�
 | GET/POST | `/products` | Listar (filtros `category_id`, `q`)/criar | GET todos; POST owner/manager |
 | GET/PATCH/DELETE | `/products/{id}` | Consultar/editar/excluir | owner/manager para escrita |
 | PATCH | `/products/{id}/availability` | Disponibilidade (RF06) | todos |
-| GET/POST | `/media` | Listar/enviar mídia | todos |
+| GET/POST | `/media` | Listar (com indicação de uso)/enviar mídia (multipart, 413 acima do limite, 503 se o storage falhar) | todos |
 | DELETE | `/media/{id}` | Excluir mídia não utilizada | owner/manager |
-| GET/POST | `/publications` | Listar/criar | todos |
+| GET/POST | `/publications` | Listar/criar (nasce inativa com tela `product_info`) | todos |
 | GET/DELETE | `/publications/{id}` | Consultar/excluir | DELETE owner/manager |
 | PUT | `/publications/order` | Ordenar publicações | todos |
 | POST | `/publications/{id}/activate` e `/deactivate` | Visibilidade | todos |

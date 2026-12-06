@@ -27,10 +27,10 @@ O estabelecimento de referência da demonstração é o **Mangaba Brunch & Burge
 |---|---|---|
 | RF01 | Cadastro de estabelecimento e proprietário | ✅ |
 | RF02 | Autenticação administrativa (sessão segura, logout, bloqueio de tentativas) | ✅ |
-| RF03 | Categorias | ⏳ |
-| RF04 / RF05 | Cadastro e edição de produtos | ⏳ |
-| RF06 | Controle de disponibilidade | ⏳ |
-| RF07 | Publicações audiovisuais (fotos, vídeos, textos, informações) | ⏳ |
+| RF03 | Categorias | ✅ |
+| RF04 / RF05 | Cadastro e edição de produtos | ✅ (reflexo no cardápio público no incremento 4) |
+| RF06 | Controle de disponibilidade | ✅ (alerta público no incremento 4) |
+| RF07 | Publicações audiovisuais (fotos, vídeos, textos, informações) | ✅ |
 | RF08 | URL pública e QR Code | ⏳ |
 | RF09 | Navegação bidimensional | ⏳ |
 | RF10 | Filtragem por categorias (desejável) | ⏳ |
@@ -196,6 +196,6 @@ ODS 8 — Trabalho Decente e Crescimento Econômico. Meta 8.3: incentivo ao empr
 
 ## Status atual
 
-Incremento 1 (fundação e autenticação) concluído. Próximo: incremento 2 (categorias e produtos). Ver [docs/roadmap.md](docs/roadmap.md).
+Incrementos 1 (fundação e autenticação), 2 (categorias e produtos) e 3 (publicações audiovisuais) concluídos. Próximo: incremento 4 (cardápio público, QR Code e filtro por categorias). Ver [docs/roadmap.md](docs/roadmap.md).
 
 A validação com o público externo (duas rodadas) será conduzida pelo estudante conforme [docs/validation.md](docs/validation.md).

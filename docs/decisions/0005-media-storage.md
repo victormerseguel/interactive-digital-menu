@@ -18,7 +18,10 @@ Publicações usam fotografias e vídeos. Binários não podem ir para o Postgre
   - grava com chave `restaurants/{restaurant_id}/{yyyy}/{uuid}.{ext}` e registra o arquivo em `media_assets`.
 - Leitura: o bucket permite `GetObject` público apenas no prefixo `restaurants/`. As chaves contêm UUID v4 e não são enumeráveis (listagem não é pública). A URL é `MEDIA_PUBLIC_BASE_URL/{key}`, o que favorece cache de CDN e evita URLs pré-assinadas que expiram durante a navegação.
 - Exclusão: somente mídia sem referência (FK `RESTRICT` das telas e do logotipo). O objeto é removido do storage depois do commit no banco.
-- Falha no upload ao storage não cria registro no banco. Falha no banco após o upload remove o objeto enviado.
+- Falha no upload ao storage não cria registro no banco e responde 503. Falha no banco após o upload remove o objeto enviado.
+- Antes de qualquer leitura do corpo, um middleware recusa com 413 requisições cujo `Content-Length` exceda 1 MB (JSON) ou 51 MB (`POST /media`, limite do vídeo mais a sobrecarga do multipart). Requisições `chunked` sem tamanho declarado recebem 411.
+- Objetos são gravados com `Cache-Control: public, max-age=31536000, immutable`. A chave nunca é reutilizada, porque cada upload gera um novo UUID.
+- Em desenvolvimento e testes, `S3_AUTO_CREATE_BUCKET=true` cria o bucket e aplica a política de leitura pública do prefixo. Em produção o bucket é provisionado externamente.
 
 ## Consequências
 

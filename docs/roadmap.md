@@ -26,13 +26,13 @@ Legenda: ✅ concluído e verificado · 🚧 em andamento · ⏳ pendente · ⚠
 | API de produtos e disponibilidade | RF04, RF05, RF06 | ✅ |
 | Área administrativa (dashboard, configurações, categorias, produtos, formulários) | RF03–RF06 | ✅ (verificação visual em navegador prevista nos testes E2E da consolidação) |
 
-## Incremento 3 — Publicações audiovisuais
+## Incremento 3 — Publicações audiovisuais (`feature/publication-management`)
 
 | Item | Requisitos | Situação |
 |---|---|---|
-| Upload e biblioteca de mídias | RF07, RNF02 | ⏳ |
-| Publicações e telas, ordenação, ativação | RF07 | ⏳ |
-| Editor administrativo com pré-visualização | RF07 | ⏳ |
+| Upload e biblioteca de mídias | RF07, RNF02 | ✅ |
+| Publicações e telas, ordenação, ativação | RF07 | ✅ |
+| Editor administrativo com pré-visualização | RF07 | ✅ (verificação visual em navegador prevista nos testes E2E da consolidação) |
 
 ## Incremento 4 — Experiência pública
 
