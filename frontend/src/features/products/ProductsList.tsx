@@ -179,8 +179,9 @@ export function ProductsList() {
                           <Link
                             href={`/admin/products/${product.id}`}
                             className="inline-flex min-h-11 items-center rounded-lg border border-border px-3 font-medium hover:bg-surface-muted"
+                            aria-label={`Editar ${product.name}`}
                           >
-                            Editar<span className="sr-only"> {product.name}</span>
+                            Editar
                           </Link>
                           <Button variant="ghost" className="text-danger" onClick={() => setToDelete(product)} aria-label={`Excluir ${product.name}`}>
                             Excluir
