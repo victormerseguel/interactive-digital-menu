@@ -60,7 +60,6 @@ filterwarnings = ["error::DeprecationWarning:app.*"]
 [tool.coverage.run]
 source = ["app"]
 branch = true
-omit = ["app/cli/*"]
 
 [tool.coverage.report]
 show_missing = true
