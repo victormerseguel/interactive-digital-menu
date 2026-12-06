@@ -18,13 +18,13 @@ Legenda: ✅ concluído e verificado · 🚧 em andamento · ⏳ pendente · ⚠
 | Autorização por papéis e isolamento multi-tenant | RF02, RNF02 | ✅ |
 | CI inicial | — | ⚠️ workflow versionado; primeira execução no GitHub depende de push (aguardando autorização) |
 
-## Incremento 2 — Categorias e produtos
+## Incremento 2 — Categorias e produtos (`feature/product-management`)
 
 | Item | Requisitos | Situação |
 |---|---|---|
-| API de categorias | RF03 | ⏳ |
-| API de produtos e disponibilidade | RF04, RF05, RF06 | ⏳ |
-| Área administrativa (layout, dashboard, configurações, formulários) | RF03–RF06 | ⏳ |
+| API de categorias | RF03 | ✅ |
+| API de produtos e disponibilidade | RF04, RF05, RF06 | ✅ |
+| Área administrativa (dashboard, configurações, categorias, produtos, formulários) | RF03–RF06 | ✅ (verificação visual em navegador prevista nos testes E2E da consolidação) |
 
 ## Incremento 3 — Publicações audiovisuais
 
