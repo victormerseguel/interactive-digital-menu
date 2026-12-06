@@ -7,7 +7,7 @@ Arquitetura cliente-servidor com comunicação REST (JSON sobre HTTP/HTTPS).
 - **Frontend**: Next.js 15 (App Router), React 19, TypeScript estrito, Tailwind CSS 4.
 - **Backend**: monólito modular em Python 3.12 + FastAPI, organizado em camadas inspiradas na Clean Architecture.
 - **Banco de dados**: PostgreSQL 17.
-- **Mídias**: Object Storage compatível com S3 (MinIO em desenvolvimento).
+- **Mídias**: Object Storage compatível com S3 (SeaweedFS em desenvolvimento, [ADR-0008](decisions/0008-seaweedfs-development-storage.md)).
 
 O navegador fala somente com a origem do frontend. O Next.js encaminha `/api/*` para o FastAPI (rewrite), o que mantém cookies de sessão *same-origin* e dispensa CORS no fluxo normal ([ADR-0004](decisions/0004-same-origin-api-proxy.md)).
 
@@ -239,5 +239,5 @@ Detalhes em [ADR-0005](decisions/0005-media-storage.md).
 
 ## Implantação
 
-- `docker-compose.yml` sobe PostgreSQL, MinIO, backend e frontend para desenvolvimento e demonstração.
+- `docker-compose.yml` sobe PostgreSQL, SeaweedFS (S3), backend e frontend para desenvolvimento e demonstração.
 - Produção: imagens Docker do backend e do frontend atrás de um proxy com TLS; variáveis de ambiente para segredos; `APP_ENV=production` ativa cookies `Secure`, oculta OpenAPI e bloqueia seed de demonstração.

@@ -11,7 +11,7 @@ Legenda: ✅ concluído e verificado · 🚧 em andamento · ⏳ pendente · ⚠
 | Documentação inicial, ADRs e template de PR | — | ✅ |
 | Inicialização do backend (FastAPI, camadas, configuração) | — | ✅ |
 | Inicialização do frontend (Next.js 15, Tailwind 4, Vitest) | — | ✅ |
-| Docker Compose (PostgreSQL 17, MinIO, backend, frontend) | RNF03 | ⚠️ escrito e validado sintaticamente; execução local pendente (runtime de containers em instalação) |
+| Docker Compose (PostgreSQL 17, SeaweedFS S3, backend, frontend) | RNF03 | ⚠️ escrito e validado sintaticamente; execução local pendente (QEMU, exigido pelo Colima, não compila neste macOS Intel). Imagem do MinIO descontinuada e substituída ([ADR-0008](decisions/0008-seaweedfs-development-storage.md)) |
 | Modelagem e migrations iniciais | todos | ✅ |
 | Cadastro de estabelecimento (API e tela) | RF01 | ✅ |
 | Autenticação, logout, sessão, limitação de tentativas (API e telas) | RF02, RNF01 | ✅ |

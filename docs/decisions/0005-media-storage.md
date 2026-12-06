@@ -9,7 +9,7 @@ Publicações usam fotografias e vídeos. Binários não podem ir para o Postgre
 
 ## Decisão
 
-- Interface `MediaStorage` na camada de aplicação; implementação `S3MediaStorage` (Boto3) configurada por variáveis de ambiente (`S3_ENDPOINT_URL`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_REGION`, `MEDIA_PUBLIC_BASE_URL`). Em desenvolvimento é usado o MinIO; em produção, qualquer provedor S3.
+- Interface `MediaStorage` na camada de aplicação; implementação `S3MediaStorage` (Boto3) configurada por variáveis de ambiente (`S3_ENDPOINT_URL`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_REGION`, `MEDIA_PUBLIC_BASE_URL`). Em desenvolvimento é usado o SeaweedFS (inicialmente MinIO, substituído conforme [ADR-0008](0008-seaweedfs-development-storage.md)); em produção, qualquer provedor S3.
 - O upload passa pelo backend (multipart), que:
   - limita o tamanho (imagem ≤ 8 MB, vídeo ≤ 50 MB) durante a leitura do fluxo;
   - identifica o tipo por **assinatura binária** (JPEG, PNG, WebP, MP4/ISO-BMFF, WebM) e não confia na extensão nem no `Content-Type` do cliente;

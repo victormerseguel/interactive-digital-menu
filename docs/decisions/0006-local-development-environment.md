@@ -9,7 +9,7 @@ O RNF03 exige um ambiente reproduzível em Windows, Linux e macOS. A máquina de
 
 ## Decisão
 
-- `docker-compose.yml` define `db` (PostgreSQL 17), `storage` (MinIO), `backend` e `frontend`.
+- `docker-compose.yml` define `db` (PostgreSQL 17), `storage` (Object Storage S3; SeaweedFS desde o [ADR-0008](0008-seaweedfs-development-storage.md)), `backend` e `frontend`.
 - O PostgreSQL do Compose é publicado na porta **5433** do host para não conflitar com instalações locais.
 - O desenvolvedor pode subir tudo com `docker compose up --build` ou apenas `db` e `storage`, executando backend e frontend nativamente (com recarga mais rápida).
 - No macOS sem Docker Desktop, foi utilizado o Colima como runtime de containers, sem impacto nos arquivos do projeto.
