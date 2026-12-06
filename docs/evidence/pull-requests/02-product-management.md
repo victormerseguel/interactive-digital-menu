@@ -1,7 +1,8 @@
 # PR — Incremento 2: categorias e produtos
 
-- Branch: `feature/product-management` → `main` (criada a partir de `feature/project-foundation`; integrar após o PR do incremento 1)
-- Situação: preparado localmente; aguardando autorização para push e abertura no GitHub.
+- Branch: `feature/product-management` → `main` (criada a partir de `feature/project-foundation`)
+- Situação: integrado. [PR #2](https://github.com/victormerseguel/interactive-digital-menu/pull/2) com merge commit `b074903` (sem squash) em 06/12/2026.
+- CI: ✅ no PR ([47693722511](https://github.com/victormerseguel/interactive-digital-menu/actions/runs/47693722511)) e na `main` após o merge ([47693926990](https://github.com/victormerseguel/interactive-digital-menu/actions/runs/47693926990)).
 
 ## Contexto
 

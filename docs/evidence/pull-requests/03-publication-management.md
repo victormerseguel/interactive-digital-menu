@@ -1,7 +1,7 @@
 # PR — Incremento 3: publicações audiovisuais
 
-- Branch: `feature/publication-management` → `main` (criada a partir de `feature/product-management`; integrar após os PRs dos incrementos 1 e 2)
-- Situação: preparado localmente; aguardando autorização para push e abertura no GitHub.
+- Branch: `feature/publication-management` → `main` (criada a partir de `feature/product-management`)
+- Situação: [PR #3](https://github.com/victormerseguel/interactive-digital-menu/pull/3) aberto. A primeira execução da CI falhou ([47693744127](https://github.com/victormerseguel/interactive-digital-menu/actions/runs/47693744127)) porque a imagem `minio/minio` deixou de existir no Docker Hub. A correção (SeaweedFS no Compose e na CI, [ADR-0008](../../decisions/0008-seaweedfs-development-storage.md)) está nos commits `4ee667d` e `28a0b8c`.
 
 ## Contexto
 
@@ -28,7 +28,8 @@ RF07, RNF02, RNF04 (e preparação de RF09 com o componente de tela compartilhad
   - Editor de telas com formulário validado e pré-visualização em formato de celular.
   - Componente `SlideRenderer` reutilizável pelo feed público.
   - Seleção de logotipo nas configurações.
-- CI: testes do adaptador S3 contra MinIO.
+- CI: testes do adaptador S3 contra SeaweedFS 4.56. A CI falha, em vez de ignorar os testes, se o storage não estiver disponível (`S3_TEST_REQUIRED=1`).
+- Docker Compose: MinIO (imagem descontinuada) substituído por SeaweedFS.
 
 ## Decisões técnicas
 
@@ -40,7 +41,7 @@ RF07, RNF02, RNF04 (e preparação de RF09 com o componente de tela compartilhad
 
 ## Testes executados
 
-- Backend: 239 testes (96% de cobertura), incluindo o adaptador S3 contra um servidor S3 compatível local. Ruff, `alembic check`, `pip-audit`.
+- Backend: 240 testes (96% de cobertura), incluindo o adaptador S3 contra o SeaweedFS 4.56 executado localmente (a mesma versão da imagem da CI): leitura anônima apenas no prefixo `restaurants/`, listagem e escrita anônimas negadas. Ruff, `alembic check`, `pip-audit`.
 - Frontend: 93 testes, lint, typecheck, build, `pnpm audit`.
 - Manual pelo proxy: upload de JPEG, conversão para WebP, URL pública acessível, criação e ativação de publicação, páginas administrativas e CSP com a origem das mídias.
 
@@ -64,10 +65,10 @@ RF07, RNF02, RNF04 (e preparação de RF09 com o componente de tela compartilhad
 
 ## Pontos de atenção
 
-- O Docker Compose não pôde ser executado localmente porque a compilação do QEMU falhou neste macOS Intel. Testes e verificação manual usaram PostgreSQL 17 nativo e S3 compatível local.
+- O Docker Compose não pôde ser executado localmente porque a compilação do QEMU falhou neste macOS Intel. Testes e verificação manual usaram PostgreSQL 17 nativo e o binário do SeaweedFS. A imagem Docker do SeaweedFS será executada pela primeira vez na CI.
 - Vídeos não são transcodificados. A pré-visualização no navegador real será verificada no E2E da consolidação.
 - A biblioteca de mídias lista até 100 itens no seletor. Paginação adicional fica para evolução futura.
 
 ## Resultado da autorrevisão
 
-Foram encontrados e corrigidos: nomes acessíveis concatenados sem espaço, CSP sem a origem das mídias no desenvolvimento nativo e uma asserção de status (409 em vez de 422) alinhada à convenção de regras de negócio.
+Foram encontrados e corrigidos: imagem do MinIO indisponível (falha da CI), nomes acessíveis concatenados sem espaço, CSP sem a origem das mídias no desenvolvimento nativo e uma asserção de status (409 em vez de 422) alinhada à convenção de regras de negócio.
