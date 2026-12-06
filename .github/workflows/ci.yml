@@ -71,6 +71,9 @@ jobs:
     env:
       DATABASE_URL: postgresql+psycopg://menu:menu@localhost:5432/menu_test
       TEST_DATABASE_URL: postgresql+psycopg://menu:menu@localhost:5432/menu_test
+      S3_TEST_ENDPOINT: http://localhost:9000
+      S3_TEST_ACCESS_KEY: ci-access-key
+      S3_TEST_SECRET_KEY: ci-secret-key-only-for-tests
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -92,6 +95,12 @@ jobs:
           alembic downgrade base
       - name: Unit tests
         run: pytest tests/unit -q --junitxml=reports/junit-unit.xml
+      - name: Start S3-compatible storage (MinIO)
+        run: |
+          docker run -d --name minio -p 9000:9000 \
+            -e MINIO_ROOT_USER="$S3_TEST_ACCESS_KEY" -e MINIO_ROOT_PASSWORD="$S3_TEST_SECRET_KEY" \
+            minio/minio:RELEASE.2025-09-07T16-13-09Z server /data
+          for i in $(seq 1 30); do curl -sf http://localhost:9000/minio/health/live && break; sleep 2; done
       - name: Integration tests with coverage
         run: >-
           pytest -q --cov --cov-report=term --cov-report=xml:reports/coverage.xml
