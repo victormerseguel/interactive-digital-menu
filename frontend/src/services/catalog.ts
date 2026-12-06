@@ -38,7 +38,7 @@ function query(params: Record<string, string | number | undefined>): string {
 
 export const restaurantService = {
   get: () => apiFetch<Restaurant>("/restaurant"),
-  update: (changes: Partial<Pick<Restaurant, "name" | "description" | "primary_color" | "accent_color" | "currency" | "slug" | "is_active">>) =>
+  update: (changes: Partial<Pick<Restaurant, "name" | "description" | "primary_color" | "accent_color" | "currency" | "slug" | "is_active">> & { logo_media_id?: string | null }) =>
     apiFetch<Restaurant>("/restaurant", { method: "PATCH", body: changes }),
   stats: () => apiFetch<DashboardStats>("/restaurant/stats"),
 };

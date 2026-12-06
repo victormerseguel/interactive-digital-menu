@@ -62,7 +62,7 @@ export function DashboardView() {
             <StatCard label="Categorias" value={stats.data.categories} detail={`${stats.data.active_categories} ativas`} href="/admin/categories" />
             <StatCard label="Produtos" value={stats.data.products} detail={`${stats.data.active_products} ativos`} href="/admin/products" />
             <StatCard label="Produtos indisponíveis" value={stats.data.unavailable_products} detail="Visíveis com aviso" />
-            <StatCard label="Publicações" value={stats.data.publications} detail={`${stats.data.active_publications} ativas`} />
+            <StatCard label="Publicações" value={stats.data.publications} detail={`${stats.data.active_publications} ativas`} href="/admin/publications" />
           </div>
         ) : null}
       </section>

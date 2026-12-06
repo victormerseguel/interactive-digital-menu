@@ -127,6 +127,7 @@ cp ../.env.example .env            # ajuste se necessário
 
 # Frontend (outro terminal)
 cd frontend
+cp .env.example .env.local         # BACKEND_URL e origem das mídias (CSP)
 pnpm install
 pnpm dev                           # http://localhost:3000
 ```
