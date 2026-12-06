@@ -12,11 +12,13 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.application import auth as auth_use_cases
 from app.application.context import AuthContext
-from app.application.ports import PasswordHasher, TokenService, UnitOfWork
+from app.application.ports import ImageProcessor, MediaStorage, PasswordHasher, TokenService, UnitOfWork
 from app.domain.exceptions import PermissionDeniedError
 from app.infrastructure.config import Settings, get_settings
 from app.infrastructure.database import build_engine, build_session_factory
+from app.infrastructure.images import PillowImageProcessor
 from app.infrastructure.security import Argon2PasswordHasher, JwtTokenService
+from app.infrastructure.storage import S3MediaStorage
 from app.infrastructure.uow import SqlAlchemyUnitOfWork
 
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
@@ -43,6 +45,16 @@ def get_token_service() -> TokenService:
     return JwtTokenService(get_settings().jwt_secret.get_secret_value())
 
 
+@lru_cache
+def get_storage() -> MediaStorage:
+    return S3MediaStorage(get_settings())
+
+
+@lru_cache
+def get_image_processor() -> ImageProcessor:
+    return PillowImageProcessor()
+
+
 def get_uow() -> Iterator[UnitOfWork]:
     yield SqlAlchemyUnitOfWork(get_session_factory())
 
@@ -51,6 +63,8 @@ SettingsDep = Annotated[Settings, Depends(get_settings)]
 UowDep = Annotated[UnitOfWork, Depends(get_uow)]
 HasherDep = Annotated[PasswordHasher, Depends(get_password_hasher)]
 TokensDep = Annotated[TokenService, Depends(get_token_service)]
+StorageDep = Annotated[MediaStorage, Depends(get_storage)]
+ImagesDep = Annotated[ImageProcessor, Depends(get_image_processor)]
 
 
 def client_ip(request: Request, settings: Settings) -> str:

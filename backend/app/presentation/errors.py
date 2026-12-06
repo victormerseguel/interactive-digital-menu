@@ -18,7 +18,9 @@ from app.domain.exceptions import (
     DomainError,
     DomainValidationError,
     NotFoundError,
+    PayloadTooLargeError,
     PermissionDeniedError,
+    ServiceUnavailableError,
     TooManyAttemptsError,
 )
 
@@ -32,6 +34,8 @@ _STATUS: list[tuple[type[DomainError], int]] = [
     (AuthenticationError, status.HTTP_401_UNAUTHORIZED),
     (PermissionDeniedError, status.HTTP_403_FORBIDDEN),
     (TooManyAttemptsError, status.HTTP_429_TOO_MANY_REQUESTS),
+    (PayloadTooLargeError, status.HTTP_413_CONTENT_TOO_LARGE),
+    (ServiceUnavailableError, status.HTTP_503_SERVICE_UNAVAILABLE),
 ]
 
 # Portuguese messages for the most common Pydantic error types.
