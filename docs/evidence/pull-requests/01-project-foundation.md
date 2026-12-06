@@ -1,7 +1,8 @@
 # PR — Incremento 1: fundação e autenticação
 
 - Branch: `feature/project-foundation` → `main`
-- Situação: preparado localmente; aguardando autorização para push e abertura no GitHub.
+- Situação: integrado. [PR #1](https://github.com/victormerseguel/interactive-digital-menu/pull/1) com merge commit `81a5763` (sem squash; commits individuais preservados) em 06/12/2026.
+- CI: ✅ no PR ([47693319501](https://github.com/victormerseguel/interactive-digital-menu/actions/runs/47693319501)) e na `main` após o merge ([47693345368](https://github.com/victormerseguel/interactive-digital-menu/actions/runs/47693345368)). Detalhes em [`ci/github-actions.md`](../ci/github-actions.md).
 
 ## Contexto
 

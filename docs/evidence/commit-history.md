@@ -1,11 +1,11 @@
 # Histórico de commits
 
-Extraído do histórico real do Git (`git log` da branch atual), sem edição das mensagens ou datas. Atualizado ao final de cada incremento. Commits que atualizam este próprio arquivo aparecem na atualização seguinte.
+Extraído do histórico real do Git (`git log` da `main` remota e da branch atual, incluindo os merge commits dos Pull Requests), sem edição das mensagens ou datas. Atualizado ao final de cada incremento. Commits que atualizam este próprio arquivo aparecem na atualização seguinte.
 
 Comando de extração:
 
 ```bash
-git log --reverse --date=format:%d/%m/%Y --pretty=format:'%h|%s|%ad'
+git log --reverse --topo-order --date=format:%d/%m/%Y --pretty=format:'%h|%s|%ad' origin/main HEAD
 ```
 
 ## Resumo
@@ -25,14 +25,19 @@ git log --reverse --date=format:%d/%m/%Y --pretty=format:'%h|%s|%ad'
 | `e02f403` | ci: configure lint, test, build, migration and dependency audit workflow | 06/12/2026 | — | Pipeline de CI: frontend, backend (PostgreSQL 17, migrations, cobertura ≥ 80%) e auditoria de dependências. |
 | `5523df2` | docs: record increment 1 status, testing strategy and evidence | 06/12/2026 | — | README completo, estratégia de testes, matriz de rastreabilidade, execuções de testes, histórico de commits e registro de problemas do incremento 1. |
 | `308ef8f` | docs: add increment 1 pull request description | 06/12/2026 | — | Descrição do Pull Request do incremento 1 (contexto, testes, checklists, autorrevisão). |
+| `81a5763` | Merge pull request #1 from victormerseguel/feature/project-foundation | 06/12/2026 | — | Integração do PR #1 (incremento 1) na main com merge commit, sem squash. |
 | `0b845e8` | feat: implement category and product management API | 06/12/2026 | RF03, RF04, RF05, RF06 | API de categorias (CRUD, ordenação, exclusão protegida) e produtos (CRUD, filtros, paginação, disponibilidade), contagens do painel e testes de papéis e isolamento. |
 | `676e9aa` | feat: add admin dashboard, category, product and settings pages | 06/12/2026 | RF03–RF06, RNF04 | Páginas administrativas: painel com indicadores, categorias com reordenação acessível, produtos com formulário validado e switch de disponibilidade, configurações com pré-visualização da identidade. |
 | `b1ec73b` | test: cover product form submission and API error mapping | 06/12/2026 | RF04, RNF04 | Testes do formulário de produto: preço decimal normalizado, foco no primeiro erro e mapeamento de erros da API. |
 | `d2ee541` | docs: record increment 2 status, evidence and pull request description | 06/12/2026 | — | Status do incremento 2 no roadmap, matriz de rastreabilidade, execuções de testes, histórico de commits e descrição do PR. |
+| `b074903` | Merge pull request #2 from victormerseguel/feature/product-management | 06/12/2026 | — | Integração do PR #2 (incremento 2) na main com merge commit, sem squash. |
 | `6c08aee` | feat: implement media upload and publication management API | 06/12/2026 | RF07, RNF02 | API de mídias (upload validado por assinatura, WebP sem metadados, S3, exclusão protegida) e de publicações/telas (ativação condicionada a mídia, ordenação, limites), limite de corpo, 413/503 e testes. |
 | `5fda389` | ci: run S3 storage adapter tests against MinIO | 06/12/2026 | RNF02 | CI: MinIO em container para os testes do adaptador S3. |
 | `09837c8` | fix: use explicit accessible names for per-item admin actions | 06/12/2026 | RNF04 | Correção: nomes acessíveis explícitos nas ações por item (espaço perdido no sufixo oculto). |
 | `273eaa3` | feat: add media library, publication list and slide editor with preview | 06/12/2026 | RF07, RNF04 | Biblioteca de mídias, lista de publicações, editor de telas com pré-visualização, logotipo nas configurações e .env.example do frontend. |
+| `4fad961` | docs: record increment 3 status, evidence and pull request description | 06/12/2026 | — | Status do incremento 3: roadmap, rastreabilidade, execuções de testes, registro de problemas, ADR-0005, arquitetura, README e descrição do PR. |
+| `4ee667d` | fix: replace discontinued MinIO image with SeaweedFS in Docker Compose | 06/12/2026 | RNF03 | Correção: imagem minio/minio descontinuada substituída por SeaweedFS 4.56 no Docker Compose; ADR-0008. |
+| `28a0b8c` | ci: run S3 adapter tests against SeaweedFS and fail if storage is missing | 06/12/2026 | RNF02, RNF03 | CI: testes do adaptador S3 contra SeaweedFS, falha explícita sem storage e verificação real de leitura pública. |
 
 ## Mensagens completas
 
@@ -187,6 +192,14 @@ and the issues found during the increment.
 docs: add increment 1 pull request description
 ```
 
+### `81a5763` — 06/12/2026
+
+```text
+Merge pull request #1 from victormerseguel/feature/project-foundation
+
+Feature/project foundation
+```
+
 ### `0b845e8` — 06/12/2026
 
 ```text
@@ -229,6 +242,14 @@ test: cover product form submission and API error mapping
 
 ```text
 docs: record increment 2 status, evidence and pull request description
+```
+
+### `b074903` — 06/12/2026
+
+```text
+Merge pull request #2 from victormerseguel/feature/product-management
+
+Feature/product management
 ```
 
 ### `6c08aee` — 06/12/2026
@@ -276,4 +297,39 @@ required alt text, reordering, editing, deletion and activation rules
 mirrored from the API; phone-sized preview with scroll snap and
 buttons. Restaurant logo selection in settings. Native development
 now has a frontend .env.example so the CSP allows the media origin.
+```
+
+### `4fad961` — 06/12/2026
+
+```text
+docs: record increment 3 status, evidence and pull request description
+```
+
+### `4ee667d` — 06/12/2026
+
+```text
+fix: replace discontinued MinIO image with SeaweedFS in Docker Compose
+
+The minio/minio repository is no longer available on Docker Hub, so
+the storage service could not start. SeaweedFS 4.56 (pinned) provides
+the S3 API with credentials from the existing S3_ACCESS_KEY_ID and
+S3_SECRET_ACCESS_KEY variables and honors the bucket policy that keeps
+only the restaurants/ prefix publicly readable. The S3 port is
+published on host port 9000, so endpoint, public media URL and CSP
+settings are unchanged. Recorded in ADR-0008.
+```
+
+### `28a0b8c` — 06/12/2026
+
+```text
+ci: run S3 adapter tests against SeaweedFS and fail if storage is missing
+
+The MinIO image used by the storage step no longer exists, which made
+the backend job fail with exit code 125 before the integration tests.
+CI now starts SeaweedFS 4.56, waits for its health endpoint and prints
+the container logs on timeout. With S3_TEST_REQUIRED=1 an unreachable
+endpoint fails the S3 tests instead of skipping them. The public-read
+test now checks real anonymous access (prefix readable, other keys and
+listing denied, anonymous writes rejected) rather than the policy JSON
+shape, which differs between providers.
 ```
