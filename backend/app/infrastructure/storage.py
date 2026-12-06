@@ -1,4 +1,4 @@
-"""S3-compatible media storage (MinIO in development, any S3 provider in production)."""
+"""S3-compatible media storage (SeaweedFS in development, any S3 provider in production)."""
 
 import json
 import logging
