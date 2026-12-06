@@ -1,0 +1,120 @@
+from __future__ import annotations
+
+from collections import defaultdict
+from uuid import UUID
+
+from sqlalchemy import func, select
+
+from app.domain.publications import Publication, Slide
+from app.infrastructure.orm import PublicationModel, PublicationSlideModel
+
+from .base import SqlRepository, copy_to_model, to_entity, to_model
+
+_TENANT_FIXED = frozenset({"id", "created_at", "restaurant_id"})
+
+
+class SqlPublicationRepository(SqlRepository):
+    def add(self, publication: Publication) -> None:
+        self.session.add(to_model(publication, PublicationModel))
+        self.session.flush()
+
+    def _model(
+        self, restaurant_id: UUID, publication_id: UUID, *, lock: bool = False
+    ) -> PublicationModel | None:
+        stmt = select(PublicationModel).where(
+            PublicationModel.id == publication_id, PublicationModel.restaurant_id == restaurant_id
+        )
+        if lock:
+            stmt = stmt.with_for_update()
+        return self.session.scalar(stmt)
+
+    def get(self, restaurant_id: UUID, publication_id: UUID) -> Publication | None:
+        model = self._model(restaurant_id, publication_id)
+        return to_entity(model, Publication) if model else None
+
+    def lock(self, restaurant_id: UUID, publication_id: UUID) -> Publication | None:
+        model = self._model(restaurant_id, publication_id, lock=True)
+        return to_entity(model, Publication) if model else None
+
+    def get_for_product(self, restaurant_id: UUID, product_id: UUID) -> Publication | None:
+        model = self.session.scalar(
+            select(PublicationModel).where(
+                PublicationModel.product_id == product_id, PublicationModel.restaurant_id == restaurant_id
+            )
+        )
+        return to_entity(model, Publication) if model else None
+
+    def list(self, restaurant_id: UUID) -> list[Publication]:
+        rows = self.session.scalars(
+            select(PublicationModel)
+            .where(PublicationModel.restaurant_id == restaurant_id)
+            .order_by(PublicationModel.display_order, PublicationModel.created_at, PublicationModel.id)
+        )
+        return [to_entity(m, Publication) for m in rows]
+
+    def next_display_order(self, restaurant_id: UUID) -> int:
+        current = self.session.scalar(
+            select(func.max(PublicationModel.display_order)).where(
+                PublicationModel.restaurant_id == restaurant_id
+            )
+        )
+        return 0 if current is None else current + 1
+
+    def update(self, publication: Publication) -> None:
+        model = self._model(publication.restaurant_id, publication.id)
+        if model is None:  # pragma: no cover
+            raise LookupError("publication not found")
+        copy_to_model(publication, model, exclude=_TENANT_FIXED | {"product_id"})
+        self.session.flush()
+
+    def delete(self, publication: Publication) -> None:
+        model = self._model(publication.restaurant_id, publication.id)
+        if model is not None:
+            self.session.delete(model)
+            self.session.flush()
+
+    # Slides -----------------------------------------------------------------
+
+    def list_slides(self, restaurant_id: UUID, publication_id: UUID) -> list[Slide]:
+        return self.slides_for(restaurant_id, [publication_id]).get(publication_id, [])
+
+    def slides_for(self, restaurant_id: UUID, publication_ids: list[UUID]) -> dict[UUID, list[Slide]]:
+        if not publication_ids:
+            return {}
+        rows = self.session.scalars(
+            select(PublicationSlideModel)
+            .where(
+                PublicationSlideModel.restaurant_id == restaurant_id,
+                PublicationSlideModel.publication_id.in_(publication_ids),
+            )
+            .order_by(PublicationSlideModel.publication_id, PublicationSlideModel.display_order)
+        )
+        grouped: dict[UUID, list[Slide]] = defaultdict(list)
+        for model in rows:
+            grouped[model.publication_id].append(to_entity(model, Slide))
+        return dict(grouped)
+
+    def add_slide(self, slide: Slide) -> None:
+        self.session.add(to_model(slide, PublicationSlideModel))
+        self.session.flush()
+
+    def _slide_model(self, slide: Slide) -> PublicationSlideModel | None:
+        return self.session.scalar(
+            select(PublicationSlideModel).where(
+                PublicationSlideModel.id == slide.id,
+                PublicationSlideModel.restaurant_id == slide.restaurant_id,
+            )
+        )
+
+    def update_slide(self, slide: Slide) -> None:
+        model = self._slide_model(slide)
+        if model is None:  # pragma: no cover
+            raise LookupError("slide not found")
+        copy_to_model(slide, model, exclude=_TENANT_FIXED | {"publication_id"})
+        self.session.flush()
+
+    def delete_slide(self, slide: Slide) -> None:
+        model = self._slide_model(slide)
+        if model is not None:
+            self.session.delete(model)
+            self.session.flush()

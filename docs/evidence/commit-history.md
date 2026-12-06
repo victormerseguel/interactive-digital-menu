@@ -28,6 +28,11 @@ git log --reverse --date=format:%d/%m/%Y --pretty=format:'%h|%s|%ad'
 | `0b845e8` | feat: implement category and product management API | 06/12/2026 | RF03, RF04, RF05, RF06 | API de categorias (CRUD, ordenação, exclusão protegida) e produtos (CRUD, filtros, paginação, disponibilidade), contagens do painel e testes de papéis e isolamento. |
 | `676e9aa` | feat: add admin dashboard, category, product and settings pages | 06/12/2026 | RF03–RF06, RNF04 | Páginas administrativas: painel com indicadores, categorias com reordenação acessível, produtos com formulário validado e switch de disponibilidade, configurações com pré-visualização da identidade. |
 | `b1ec73b` | test: cover product form submission and API error mapping | 06/12/2026 | RF04, RNF04 | Testes do formulário de produto: preço decimal normalizado, foco no primeiro erro e mapeamento de erros da API. |
+| `d2ee541` | docs: record increment 2 status, evidence and pull request description | 06/12/2026 | — | Status do incremento 2 no roadmap, matriz de rastreabilidade, execuções de testes, histórico de commits e descrição do PR. |
+| `6c08aee` | feat: implement media upload and publication management API | 06/12/2026 | RF07, RNF02 | API de mídias (upload validado por assinatura, WebP sem metadados, S3, exclusão protegida) e de publicações/telas (ativação condicionada a mídia, ordenação, limites), limite de corpo, 413/503 e testes. |
+| `5fda389` | ci: run S3 storage adapter tests against MinIO | 06/12/2026 | RNF02 | CI: MinIO em container para os testes do adaptador S3. |
+| `09837c8` | fix: use explicit accessible names for per-item admin actions | 06/12/2026 | RNF04 | Correção: nomes acessíveis explícitos nas ações por item (espaço perdido no sufixo oculto). |
+| `273eaa3` | feat: add media library, publication list and slide editor with preview | 06/12/2026 | RF07, RNF04 | Biblioteca de mídias, lista de publicações, editor de telas com pré-visualização, logotipo nas configurações e .env.example do frontend. |
 
 ## Mensagens completas
 
@@ -218,4 +223,57 @@ counts. Controls follow the session permissions.
 
 ```text
 test: cover product form submission and API error mapping
+```
+
+### `d2ee541` — 06/12/2026
+
+```text
+docs: record increment 2 status, evidence and pull request description
+```
+
+### `6c08aee` — 06/12/2026
+
+```text
+feat: implement media upload and publication management API
+
+RF07: media library with uploads validated by binary signature and
+size (SVG/HTML rejected), images re-encoded to WebP without metadata
+and stored in S3-compatible object storage; deletion blocked while the
+media is used by a slide or as the restaurant logo. Publications are
+created inactive with a product information slide, accept image,
+video, text and product_info slides (alt text required for media,
+poster only for videos, at most 10 slides), can be reordered and are
+activated only with at least one audiovisual slide. Request bodies are
+size-limited before parsing and storage failures return 503.
+```
+
+### `5fda389` — 06/12/2026
+
+```text
+ci: run S3 storage adapter tests against MinIO
+```
+
+### `09837c8` — 06/12/2026
+
+```text
+fix: use explicit accessible names for per-item admin actions
+
+Visually hidden suffixes such as 'Editar<span> Nome</span>' were
+computed as 'EditarNome' because the leading space was dropped.
+aria-label now provides the full name, starting with the visible text.
+```
+
+### `273eaa3` — 06/12/2026
+
+```text
+feat: add media library, publication list and slide editor with preview
+
+RF07: media library with client-side type and size pre-checks, upload
+and safe deletion; publication list in menu order with accessible
+reordering and visibility status explained in text; slide editor with
+image, video (optional poster), text and product information slides,
+required alt text, reordering, editing, deletion and activation rules
+mirrored from the API; phone-sized preview with scroll snap and
+buttons. Restaurant logo selection in settings. Native development
+now has a frontend .env.example so the CSP allows the media origin.
 ```

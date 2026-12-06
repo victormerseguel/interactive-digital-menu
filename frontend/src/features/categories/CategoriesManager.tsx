@@ -239,9 +239,12 @@ export function CategoriesManager() {
                           <Button variant="secondary" onClick={() => setEditingId(category.id)} aria-label={`Editar ${category.name}`}>
                             Editar
                           </Button>
-                          <Button variant="secondary" onClick={() => void handleToggle(category)}>
+                          <Button
+                            variant="secondary"
+                            onClick={() => void handleToggle(category)}
+                            aria-label={`${category.is_active ? "Desativar" : "Ativar"} ${category.name}`}
+                          >
                             {category.is_active ? "Desativar" : "Ativar"}
-                            <span className="sr-only"> {category.name}</span>
                           </Button>
                           <Button variant="ghost" className="text-danger" onClick={() => setToDelete(category)} aria-label={`Excluir ${category.name}`}>
                             Excluir

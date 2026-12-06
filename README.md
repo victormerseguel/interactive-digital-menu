@@ -27,10 +27,10 @@ O estabelecimento de referência da demonstração é o **Mangaba Brunch & Burge
 |---|---|---|
 | RF01 | Cadastro de estabelecimento e proprietário | ✅ |
 | RF02 | Autenticação administrativa (sessão segura, logout, bloqueio de tentativas) | ✅ |
-| RF03 | Categorias | ⏳ |
-| RF04 / RF05 | Cadastro e edição de produtos | ⏳ |
-| RF06 | Controle de disponibilidade | ⏳ |
-| RF07 | Publicações audiovisuais (fotos, vídeos, textos, informações) | ⏳ |
+| RF03 | Categorias | ✅ |
+| RF04 / RF05 | Cadastro e edição de produtos | ✅ (reflexo no cardápio público no incremento 4) |
+| RF06 | Controle de disponibilidade | ✅ (alerta público no incremento 4) |
+| RF07 | Publicações audiovisuais (fotos, vídeos, textos, informações) | ✅ |
 | RF08 | URL pública e QR Code | ⏳ |
 | RF09 | Navegação bidimensional | ⏳ |
 | RF10 | Filtragem por categorias (desejável) | ⏳ |
@@ -52,7 +52,7 @@ Detalhes, diagramas (Mermaid) e modelo de dados em [docs/architecture.md](docs/a
 |---|---|
 | Frontend | Node.js 22, Next.js 15.5, React 19.2, TypeScript 5.9 (strict), Tailwind CSS 4, pnpm 9, Vitest, React Testing Library |
 | Backend | Python 3.12, FastAPI, Pydantic 2, SQLAlchemy 2, Alembic, PyJWT 2, pwdlib (Argon2id), Boto3, Pillow, Pytest, Ruff |
-| Dados | PostgreSQL 17, Object Storage compatível com S3 (MinIO em desenvolvimento) |
+| Dados | PostgreSQL 17, Object Storage compatível com S3 (SeaweedFS em desenvolvimento) |
 | Infraestrutura | Docker, Docker Compose, GitHub Actions |
 
 As versões exatas estão fixadas em `frontend/pnpm-lock.yaml`, `backend/requirements.txt` e `backend/requirements-dev.txt` (com hashes).
@@ -107,7 +107,7 @@ docker compose up --build
 
 - Aplicação: http://localhost:3000
 - API e documentação OpenAPI: http://localhost:8000/api/docs
-- MinIO (console): http://localhost:9001
+- Object Storage S3 (SeaweedFS): http://localhost:9000. As mídias são públicas somente no prefixo `restaurants/`; a listagem do bucket não é pública
 
 O backend aplica as migrations automaticamente ao iniciar. O PostgreSQL fica exposto na porta **5433** do host, para não conflitar com instalações locais.
 
@@ -127,6 +127,7 @@ cp ../.env.example .env            # ajuste se necessário
 
 # Frontend (outro terminal)
 cd frontend
+cp .env.example .env.local         # BACKEND_URL e origem das mídias (CSP)
 pnpm install
 pnpm dev                           # http://localhost:3000
 ```
@@ -195,6 +196,6 @@ ODS 8 — Trabalho Decente e Crescimento Econômico. Meta 8.3: incentivo ao empr
 
 ## Status atual
 
-Incremento 1 (fundação e autenticação) concluído. Próximo: incremento 2 (categorias e produtos). Ver [docs/roadmap.md](docs/roadmap.md).
+Incrementos 1 (fundação e autenticação), 2 (categorias e produtos) e 3 (publicações audiovisuais) concluídos. Próximo: incremento 4 (cardápio público, QR Code e filtro por categorias). Ver [docs/roadmap.md](docs/roadmap.md).
 
 A validação com o público externo (duas rodadas) será conduzida pelo estudante conforme [docs/validation.md](docs/validation.md).

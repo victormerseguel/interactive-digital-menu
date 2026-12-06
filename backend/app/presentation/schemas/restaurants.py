@@ -28,6 +28,9 @@ class RestaurantUpdateRequest(RequestModel):
     primary_color: str | None = None
     accent_color: str | None = None
     currency: str | None = None
+    logo_media_id: UUID | None = Field(
+        default=None, description="Imagem da biblioteca de mídias; null remove o logotipo."
+    )
     slug: str | None = Field(default=None, description="Somente o proprietário pode alterar.")
     is_active: bool | None = Field(default=None, description="Somente o proprietário pode alterar.")
 

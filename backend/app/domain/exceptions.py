@@ -73,3 +73,15 @@ class TooManyAttemptsError(DomainError):
     def __init__(self, message: str, *, retry_after_seconds: int):
         super().__init__(message)
         self.retry_after_seconds = retry_after_seconds
+
+
+class ServiceUnavailableError(DomainError):
+    """A dependency (e.g. object storage) is temporarily unavailable (HTTP 503)."""
+
+    code = "service_unavailable"
+
+
+class PayloadTooLargeError(DomainError):
+    """Uploaded content exceeds the allowed size (HTTP 413)."""
+
+    code = "payload_too_large"

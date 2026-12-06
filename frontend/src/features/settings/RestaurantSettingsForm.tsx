@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { CheckboxField, SelectField, TextAreaField, TextField } from "@/components/ui/Field";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useSession } from "@/features/admin/SessionContext";
+import { MediaPicker, MediaThumb } from "@/features/media/MediaPicker";
 import { validateSlug } from "@/features/auth/validation";
 import { contrastRatio, isHexColor, readableTextColor } from "@/lib/color";
 import { brandThemeStyle } from "@/lib/theme";
@@ -68,6 +69,11 @@ export function RestaurantSettingsForm() {
     slug: restaurant.slug,
     isActive: restaurant.is_active,
   });
+  const [logo, setLogo] = useState<{ id: string | null; url: string } | null>(
+    restaurant.logo_url ? { id: null, url: restaurant.logo_url } : null,
+  );
+  const [logoChanged, setLogoChanged] = useState(false);
+  const [pickingLogo, setPickingLogo] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<{ tone: "success" | "error"; text: string } | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -95,9 +101,11 @@ export function RestaurantSettingsForm() {
         primary_color: values.primaryColor || null,
         accent_color: values.accentColor || null,
         currency: values.currency,
+        ...(logoChanged ? { logo_media_id: logo?.id ?? null } : {}),
         ...(isOwner ? { slug: values.slug.trim(), is_active: values.isActive } : {}),
       });
       setRestaurant(updated);
+      setLogoChanged(false);
       setStatus({ tone: "success", text: "Configurações salvas." });
     } catch (err) {
       if (err instanceof ApiError) {
@@ -129,6 +137,43 @@ export function RestaurantSettingsForm() {
             <ColorField label="Cor principal" value={values.primaryColor} onChange={(v) => setValues({ ...values, primaryColor: v })} error={errors.primary_color} />
             <ColorField label="Cor de destaque" value={values.accentColor} onChange={(v) => setValues({ ...values, accentColor: v })} error={errors.accent_color} />
           </div>
+          <div className="grid gap-2">
+            <p className="font-medium">Logotipo (opcional)</p>
+            <div className="flex flex-wrap items-center gap-3">
+              {logo ? (
+                <span className="block size-20 overflow-hidden rounded-lg border border-border bg-surface-muted">
+                  <MediaThumb asset={{ url: logo.url, kind: "image" }} className="object-contain" />
+                </span>
+              ) : null}
+              <Button variant="secondary" onClick={() => setPickingLogo(true)}>
+                {logo ? "Trocar logotipo" : "Escolher logotipo"}
+              </Button>
+              {logo ? (
+                <Button
+                  variant="ghost"
+                  onClick={() => {
+                    setLogo(null);
+                    setLogoChanged(true);
+                  }}
+                >
+                  Remover logotipo
+                </Button>
+              ) : null}
+            </div>
+            {errors.logo_media_id ? <p className="text-sm font-medium text-danger">⚠ {errors.logo_media_id}</p> : null}
+          </div>
+          <MediaPicker
+            open={pickingLogo}
+            kind="image"
+            selectedId={logo?.id}
+            title="Escolher logotipo"
+            onClose={() => setPickingLogo(false)}
+            onSelect={(asset) => {
+              setLogo({ id: asset.id, url: asset.url });
+              setLogoChanged(true);
+              setPickingLogo(false);
+            }}
+          />
           <SelectField label="Moeda" value={values.currency} onChange={(e) => setValues({ ...values, currency: e.target.value })} className="max-w-48">
             {CURRENCIES.map((c) => (
               <option key={c} value={c}>

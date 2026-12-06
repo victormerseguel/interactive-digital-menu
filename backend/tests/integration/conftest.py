@@ -51,12 +51,41 @@ def db_engine(migrated_database: str):
     engine.dispose()
 
 
+class FakeStorage:
+    """In-memory MediaStorage used by integration tests (the S3 adapter has its own test)."""
+
+    def __init__(self) -> None:
+        self.objects: dict[str, tuple[bytes, str]] = {}
+        self.fail_next_put = False
+
+    def put(self, key: str, data, *, content_type: str, size: int) -> None:
+        if self.fail_next_put:
+            from app.domain.exceptions import ServiceUnavailableError
+
+            self.fail_next_put = False
+            raise ServiceUnavailableError("Armazenamento indisponível.")
+        payload = data.read()
+        assert len(payload) == size
+        self.objects[key] = (payload, content_type)
+
+    def delete(self, key: str) -> None:
+        self.objects.pop(key, None)
+
+
 @pytest.fixture
-def client(db_engine) -> Iterator[TestClient]:
+def storage() -> FakeStorage:
+    return FakeStorage()
+
+
+@pytest.fixture
+def client(db_engine, storage: FakeStorage) -> Iterator[TestClient]:
     get_settings.cache_clear()
     from app.main import create_app
+    from app.presentation.dependencies import get_storage
 
-    with TestClient(create_app(), base_url="http://testserver") as test_client:
+    app = create_app()
+    app.dependency_overrides[get_storage] = lambda: storage
+    with TestClient(app, base_url="http://testserver") as test_client:
         yield test_client
 
 
@@ -179,5 +208,24 @@ BURGER = {
 
 def create_product(admin: AdminClient, category_id: str, **overrides) -> dict:
     response = admin.post("/api/v1/products", json={**BURGER, "category_id": category_id, **overrides})
+    assert response.status_code == 201, response.text
+    return response.json()
+
+
+def png_bytes(size: tuple[int, int] = (64, 48), color: str = "orange") -> bytes:
+    import io
+
+    from PIL import Image
+
+    buffer = io.BytesIO()
+    Image.new("RGB", size, color).save(buffer, format="PNG")
+    return buffer.getvalue()
+
+
+MP4_BYTES = b"\x00\x00\x00\x18ftypisom\x00\x00\x02\x00isomiso2" + b"\x00" * 512
+
+
+def upload(admin: AdminClient, data: bytes, name: str = "foto.png", content_type: str = "image/png") -> dict:
+    response = admin.post("/api/v1/media", files={"file": (name, data, content_type)})
     assert response.status_code == 201, response.text
     return response.json()

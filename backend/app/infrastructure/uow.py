@@ -9,7 +9,9 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.domain.exceptions import ConflictError
 
 from .repositories.categories import SqlCategoryRepository
+from .repositories.media import SqlMediaRepository
 from .repositories.products import SqlProductRepository
+from .repositories.publications import SqlPublicationRepository
 from .repositories.restaurants import SqlRestaurantRepository
 from .repositories.security import SqlLoginAttemptRepository, SqlRevokedTokenRepository
 from .repositories.users import SqlUserRepository
@@ -30,6 +32,8 @@ class SqlAlchemyUnitOfWork:
             self.revoked_tokens = SqlRevokedTokenRepository(self._session)
             self.categories = SqlCategoryRepository(self._session)
             self.products = SqlProductRepository(self._session)
+            self.media = SqlMediaRepository(self._session)
+            self.publications = SqlPublicationRepository(self._session)
         self._depth += 1
         return self
 

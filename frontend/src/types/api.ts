@@ -97,3 +97,59 @@ export interface DashboardStats {
   publications: number;
   active_publications: number;
 }
+
+export type MediaKind = "image" | "video";
+
+export interface MediaAsset {
+  id: string;
+  url: string;
+  kind: MediaKind;
+  mime_type: string;
+  size_bytes: number;
+  width: number | null;
+  height: number | null;
+  original_name: string | null;
+  in_use: boolean;
+  created_at: string;
+}
+
+export type ContentType = "image" | "video" | "text" | "product_info";
+
+export interface Slide {
+  id: string;
+  content_type: ContentType;
+  media_id: string | null;
+  media_url: string | null;
+  mime_type: string | null;
+  poster_id: string | null;
+  poster_url: string | null;
+  alt_text: string | null;
+  caption: string | null;
+  display_order: number;
+}
+
+export interface PublicationProduct {
+  id: string;
+  name: string;
+  description: string;
+  ingredients: string;
+  allergens: string;
+  additional_info: string | null;
+  price: string;
+  is_available: boolean;
+  is_active: boolean;
+  category_id: string;
+  category_name: string;
+  category_active: boolean;
+}
+
+export interface Publication {
+  id: string;
+  product: PublicationProduct;
+  display_order: number;
+  is_active: boolean;
+  is_public: boolean;
+  slides: Slide[];
+  created_at: string;
+  updated_at: string;
+}
