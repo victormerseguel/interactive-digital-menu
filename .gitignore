@@ -45,3 +45,6 @@ blob-report/
 # Generated local data
 .data/
 backend/seed_media/generated/
+
+# Local test and coverage reports (CI uploads them as artifacts)
+backend/reports/

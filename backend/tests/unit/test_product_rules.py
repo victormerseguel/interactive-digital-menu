@@ -53,3 +53,12 @@ def test_apply_details_updates_price_and_text():
     product.apply_details(_details(price="13.50", name="Hambúrguer da Casa"))
     assert product.price == Decimal("13.50")
     assert product.name == "Hambúrguer da Casa"
+
+
+def test_validate_price_rejects_binary_floats():
+    from app.domain.exceptions import DomainValidationError
+    from app.domain.products import validate_price
+
+    with pytest.raises(DomainValidationError) as error:
+        validate_price(12.9)  # type: ignore[arg-type]
+    assert error.value.field == "price"
